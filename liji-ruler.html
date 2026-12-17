@@ -1,4 +1,4 @@
-<!-- v13: 標題/工具列縮細；加運/二十四山/流年三選單，齊選喺盤面疊加山星(藍)/向星(紅)/流年星(紫)，算法同 flying-stars.html 一致 -->
+<!-- v14: 山星綠/向星藍/流年紅，星格改三欄整齊排；v13: 標題/工具列縮細；加運/二十四山/流年三選單，齊選喺盤面疊加，算法同 flying-stars.html 一致 -->
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
@@ -179,13 +179,14 @@ function drawStars(){
   var np=flyStars(yearCentre(yr),true);
   for(var j=0;j<8;j++){
     var pal=TRI8[j],pt=pol(0,0,150,j*45);
-    starG.appendChild(el("rect",{x:pt[0]-58,y:pt[1]-31,width:116,height:62,rx:14,fill:"#ffffff",opacity:0.88,stroke:"#9ca3af","stroke-width":1}));
-    var t1=el("text",{x:pt[0],y:pt[1]-14,"text-anchor":"middle","dominant-baseline":"middle","font-size":27,"font-weight":"800"});
-    var a=el("tspan",{fill:"#2563eb"});a.textContent="山"+sp[pal];
-    var b=el("tspan",{fill:"#dc2626"});b.textContent=" 向"+fp[pal];
-    t1.appendChild(a);t1.appendChild(b);starG.appendChild(t1);
-    var t2=el("text",{x:pt[0],y:pt[1]+15,"text-anchor":"middle","dominant-baseline":"middle","font-size":23,"font-weight":"800",fill:"#7c3aed"});
-    t2.textContent="年"+np[pal];starG.appendChild(t2);
+    starG.appendChild(el("rect",{x:pt[0]-66,y:pt[1]-30,width:132,height:60,rx:14,fill:"#ffffff",opacity:0.9,stroke:"#9ca3af","stroke-width":1}));
+    [-22,22].forEach(function(dx){starG.appendChild(el("line",{x1:pt[0]+dx,y1:pt[1]-22,x2:pt[0]+dx,y2:pt[1]+22,stroke:"#e5e7eb","stroke-width":1}));});
+    [["山",sp[pal],"#16a34a",-44],["向",fp[pal],"#2563eb",0],["年",np[pal],"#dc2626",44]].forEach(function(c){
+      var lab=el("text",{x:pt[0]+c[3],y:pt[1]-13,"text-anchor":"middle","dominant-baseline":"middle","font-size":14,"font-weight":"700",fill:c[2]});
+      lab.textContent=c[0];starG.appendChild(lab);
+      var num=el("text",{x:pt[0]+c[3],y:pt[1]+13,"text-anchor":"middle","dominant-baseline":"middle","font-size":28,"font-weight":"800",fill:c[2]});
+      num.textContent=c[1];starG.appendChild(num);
+    });
   }
 }
 drawStars();
